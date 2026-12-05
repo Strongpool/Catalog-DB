@@ -1,0 +1,257 @@
+:root {
+    --ink: #161616;
+    --muted: #5e5e5e;
+    --line: #d9d9d4;
+    --bg: #f6f6f4;
+    --card: #ffffff;
+    --stage: #efefec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    scroll-padding-top: 120px;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    margin: 0;
+    font-family: Manrope, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+}
+
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 20px 22px;
+}
+
+.brand {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+header p {
+    margin: 10px 0 0;
+    max-width: 28rem;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+}
+
+.search {
+    display: flex;
+    border: 1px solid var(--ink);
+    background: var(--card);
+    margin-bottom: 14px;
+}
+
+#search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+}
+
+#search-input:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+#search-button {
+    padding: 12px 18px;
+    border: none;
+    border-left: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#search-button:hover {
+    background: #000;
+}
+
+.sorts {
+    margin-bottom: 22px;
+}
+
+#select-sort,
+.sort-options input {
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#select-sort {
+    border-bottom-color: var(--ink);
+    font-weight: 700;
+}
+
+.sort-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.22s ease, opacity 0.22s ease;
+}
+
+.sort-options.active {
+    max-height: 6.5rem;
+    opacity: 1;
+    margin-top: 8px;
+}
+
+.sort-options input:hover,
+#select-sort:hover {
+    border-bottom-color: var(--ink);
+}
+
+#card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    cursor: pointer;
+    animation: card-in 0.28s ease both;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card:nth-child(2) { animation-delay: 0.03s; }
+.card:nth-child(3) { animation-delay: 0.06s; }
+.card:nth-child(4) { animation-delay: 0.09s; }
+.card:nth-child(5) { animation-delay: 0.12s; }
+.card:nth-child(6) { animation-delay: 0.15s; }
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--stage);
+    margin: 0 0 12px;
+    padding: 8%;
+}
+
+.card h2,
+.card-price,
+.card-views {
+    margin-left: 14px;
+    margin-right: 14px;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.card-price {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.card-views {
+    margin-top: 4px;
+    margin-bottom: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (min-width: 640px) {
+    #card-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    #card-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .sort-options {
+        animation: none;
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
